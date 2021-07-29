@@ -1,10 +1,10 @@
-Welcome to the eraft wiki!
+# Welcome to the eraft wiki!
 
-1.how to build
+## 1.how to build
 
 
 
-2.boot flow
+## 2.boot flow
 
 [kvserver boot flow](https://github.com/eraft-io/eraft/wiki/kvserver-boot-flow)
 
