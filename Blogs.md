@@ -17,7 +17,10 @@ The classic example is using bloom filters to reduce expansive disk lookups for 
 
 If the element is not in the bloom filter, then we know for sure we don't need to perform the expansive lookup. On the other hand, if it is in the bloom filter, we perform the lookup, and we can expect it to fail some proportion of the time.
 
+example:
 
+![bloom](https://github.com/LLiuJJ/lliujj.github.io/blob/main/photo/bloom1.png)
 
+![bloom](https://github.com/LLiuJJ/lliujj.github.io/blob/main/photo/bloom2.png)
 
 
