@@ -11,6 +11,6 @@ Raft is a protocol with which a cluster of nodes can maintain a replicated state
 - [How to build](https://github.com/eraft-io/eraft/wiki/1.how-to-build-eraft)
 - [Kvserver boot flow](https://github.com/eraft-io/eraft/wiki/2.kvserver-boot-flow)
 - [Leader election flow](https://github.com/eraft-io/eraft/wiki/3.Leader-election-flow)
-- [Log replication](https://github.com/eraft-io/eraft/wiki/4.Log-replication-flow)
+- [Log replication](https://github.com/eraft-io/eraft/wiki/6.Log-replication-flow)
 - [Cluster membership changes](https://github.com/eraft-io/eraft/wiki/4.Cluster-membership-changes)
 - [Snapshot Recovery](https://github.com/eraft-io/eraft/wiki/7.Snapshot)
