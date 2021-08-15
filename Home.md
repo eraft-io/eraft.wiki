@@ -19,3 +19,8 @@ Raft is a protocol with which a cluster of nodes can maintain a replicated state
 ## Contact Us
 
 - [dev group mail list](https://github.com/eraft-io/eraft/wiki/eraft-dev-group-mail-list)
+
+## Join Dev Group
+
+- [current todo list](https://github.com/eraft-io/eraft/wiki/TODO-List)
+
