@@ -1,5 +1,6 @@
 - eraft dockerhub account and image, eraft.cn mail
 - C++ bug fix (It's being repaired all the time. You need to have a bug fix record)
+- RaftCore propose temp_data() fix
 - Logger module unit test
 - Kv module unit test
 - benchmark tools for eraft
