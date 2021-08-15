@@ -1,1 +1,1 @@
-- jayliujie@outlook.com  https://github.com/LLiuJJ
+- mail: jayliujie@outlook.com  Github: https://github.com/LLiuJJ
