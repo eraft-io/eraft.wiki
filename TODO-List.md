@@ -1,0 +1,2 @@
+- eraft dockerhub account and image, eraft.cn mail
+- C++ bug fix (It's being repaired all the time. You need to have a bug record)
