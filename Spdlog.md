@@ -1,5 +1,6 @@
 add spdlog to project
 
+```
 #define SPDLOG_ACTIVE_LEVEL SPDLOG_LEVEL_TRACE // Must: define SPDLOG_ACTIVE_LEVEL before `#include "spdlog/spdlog.h"`
 #include "spdlog/spdlog.h"
 #include "spdlog/sinks/stdout_sinks.h"
@@ -15,3 +16,4 @@ void source_info_example()
 
     console->info("source info is not printed"); // Console: "[source ] [function ] [line ] source info is not printed"
 }
+```
