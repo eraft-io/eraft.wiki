@@ -15,6 +15,7 @@ Raft is a protocol with which a cluster of nodes can maintain a replicated state
 - [Leadership transfer](https://github.com/eraft-io/eraft/wiki/5.Leadership-transfer)
 - [Log replication](https://github.com/eraft-io/eraft/wiki/6.Log-replication-flow)
 - [Recovery](https://github.com/eraft-io/eraft/wiki/7.Recovery)
+- [Rate Limiter](https://github.com/eraft-io/eraft/wiki/8.Rate-Limiter)
 
 ## Contact Us
 
