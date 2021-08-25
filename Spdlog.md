@@ -1,7 +1,20 @@
 add spdlog to project
 
+#### add spdlog lib
 ```
-#define SPDLOG_ACTIVE_LEVEL SPDLOG_LEVEL_TRACE // Must: define SPDLOG_ACTIVE_LEVEL before `#include "spdlog/spdlog.h"`
+git clone --branch v1.9.2 https://github.com.cnpmjs.org/gabime/spdlog.git
+cd spdlog && mkdir build && cd build
+cmake .. && make -j && make install
+
+```
+TODO: add this to dockerfile
+
+#### usage
+
+// Must: define SPDLOG_ACTIVE_LEVEL before `#include "spdlog/spdlog.h"`
+
+```
+#define SPDLOG_ACTIVE_LEVEL SPDLOG_LEVEL_TRACE 
 #include "spdlog/spdlog.h"
 #include "spdlog/sinks/stdout_sinks.h"
 
