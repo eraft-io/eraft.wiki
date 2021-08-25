@@ -5,7 +5,6 @@ add spdlog to project
 git clone --branch v1.9.2 https://github.com.cnpmjs.org/gabime/spdlog.git
 cd spdlog && mkdir build && cd build
 cmake .. && make -j && make install
-
 ```
 TODO: add this to dockerfile
 
