@@ -36,11 +36,16 @@
 ![table](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/fedb_007.png)
 
 下面是性能测试，我们可以看到第三种方式实现的是超过了内存中其他实现了，当然，完全吊打之前的磁盘数据库实现。
+![lantency](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/fedb_006.png)
 
 还有一张恢复时间测试结果
 
 ![reoovery_time](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/fedb_008.png)
 
 
+- 论文地址: https://www.comp.nus.edu.sg/~hebs/pub/ai-dcpmm-vldb21.pdf
+- Pmem 官网: https://pmem.io
+- 阿里云持久化内存使用: https://help.aliyun.com/document_detail/188251.html
 
 
+ 
