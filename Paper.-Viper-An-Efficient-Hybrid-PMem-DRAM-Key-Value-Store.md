@@ -1,6 +1,17 @@
+#### 概述
 这篇文章是 VLDB2021 的文章，作者实现了一个混合 PMem-DRAM 的 kv 数据库叫做 Viper。
 
+Viper 性能比只使用 PMem 或者基于磁盘的 KVSs 写要快 4-18x，get 性能也有很大的提升。
 
+#### 背景
+
+最开始作者拿出了一批数据，对比了 DRAM、PMem、SSD 的读写带宽，以及读写延迟 (Latency) 这个延迟包括顺序和随机的读写数据。
+
+![viper001](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper001.png)
+
+从表中我们可以看到 PMem 随机读的延迟比 DRAM 高了 2.5 倍，随机写更是高了快 5 倍。虽然  Pmem 带宽比不上 DRAM，但是比 SSD 还是高处一大截的。
+
+#### 实验
 
 Viper [https://github.com/hpides/viper](https://github.com/hpides/viper) 测试
 
