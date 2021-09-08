@@ -15,6 +15,19 @@ Viper 性能比只使用 PMem 或者基于磁盘的 KVSs 写要快 4-18x，get �
 
 上图是 DRAM 和 PMem 多线程测试顺序和随机写的数据，可以看到，顺序写在线程数量少的时候 DRAM 和 PMem 性能差不多，线程数量多了之后才开始体现出 DRAM 的性能优势。不过对于随机写，我们可以看到线程数量少的时候 PMem 的性能就差于 DRAM，而且随着线程数量增多，这种差距会逐渐拉开。
 
+同时，作者发现 4KB 对齐的写入可以获得最低的延迟，上图最右，所以，作者设计了如下的 PMem 存储布局。
+
+![viper003](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper003.png)
+
+每个 VPage 页面大小为 4KB
+
+#### 架构
+
+Viper 由三个主要的组成部分，包括持久化的 VBlocks、VPages，以及内存里面的 Offset Map。
+![viper004](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper004.png)
+
+
+
 #### 实验
 
 Viper [https://github.com/hpides/viper](https://github.com/hpides/viper) 测试
