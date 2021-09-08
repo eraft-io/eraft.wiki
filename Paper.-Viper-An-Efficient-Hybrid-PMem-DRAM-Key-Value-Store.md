@@ -26,6 +26,28 @@ Viper 性能比只使用 PMem 或者基于磁盘的 KVSs 写要快 4-18x，get �
 Viper 由三个主要的组成部分，包括持久化的 VBlocks、VPages，以及内存里面的 Offset Map。
 ![viper004](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper004.png)
 
+下图 VPage 里面具体怎么存储数据条目的示例
+![viper005](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper005.png)
+
+客户端请求写一个新的 Block 流程
+
+![viper006](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper006.png)
+
+viper put 操作具体的算法描述
+
+![viper007](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper007.png)
+
+Viper 对比 pmemkv FASTER uTree PMem-RocksDB 的一些数据结果
+
+![viper008](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper008.png)
+
+![viper009](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper009.png)
+
+![viper010](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper010.png)
+
+![viper011](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper011.png)
+
+![viper012](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper012.png)
 
 
 #### 实验
@@ -53,6 +75,23 @@ if (NOT ${VIPER_CONCURRENT_QUEUE_PROVIDED})
     FetchContent_MakeAvailable(concurrentqueue)
     target_link_libraries(viper INTERFACE concurrentqueue)
 endif()
+
+...
+
+# VIPER PLAYGROUND
+if (${VIPER_BUILD_PLAYGROUND})
+    add_executable(playground playground.cpp)
+    # 注意加上 -mlcwb
+    target_compile_options(playground PRIVATE -march=native -mlcwb -pthread)
+    message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
+    if (CMAKE_BUILD_TYPE MATCHES Release)
+        message(STATUS "BUILDING RELEASE")
+        target_compile_options(playground PRIVATE -O3 -Ofast -mtune=native)
+    endif()
+
+    target_link_libraries(playground viper pthread)
+endif()
+
 ```
 
 
