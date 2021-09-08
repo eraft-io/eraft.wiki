@@ -81,8 +81,8 @@ endif()
 # VIPER PLAYGROUND
 if (${VIPER_BUILD_PLAYGROUND})
     add_executable(playground playground.cpp)
-    # 注意加上 -mlcwb
-    target_compile_options(playground PRIVATE -march=native -mlcwb -pthread)
+    # 注意加上 -mclwb
+    target_compile_options(playground PRIVATE -march=native -mclwb -pthread)
     message(STATUS "Build type: ${CMAKE_BUILD_TYPE}")
     if (CMAKE_BUILD_TYPE MATCHES Release)
         message(STATUS "BUILDING RELEASE")
