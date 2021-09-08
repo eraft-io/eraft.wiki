@@ -11,7 +11,9 @@ Viper 性能比只使用 PMem 或者基于磁盘的 KVSs 写要快 4-18x，get �
 
 从表中我们可以看到 PMem 随机读的延迟比 DRAM 高了 2.5 倍，随机写更是高了快 5 倍。虽然  Pmem 带宽比不上 DRAM，但是比 SSD 还是高出一大截的。
 
+![viper002](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/viper002.png)
 
+上图是 DRAM 和 PMem 多线程测试顺序和随机写的数据，可以看到，顺序写在线程数量少的时候 DRAM 和 PMem 性能差不多，线程数量多了之后才开始体现出 DRAM 的性能优势。不过对于随机写，我们可以看到线程数量少的时候 PMem 的性能就差于 DRAM，而且随着线程数量增多，这种差距会逐渐拉开。
 
 #### 实验
 
