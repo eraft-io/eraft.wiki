@@ -8,7 +8,7 @@
 
 论文地址 [https://doi.org/10.1145/3445814.3446710](https://doi.org/10.1145/3445814.3446710)
 
-### Corundum 中重定义 Rust 中的累心，智能指针相关以及互斥锁。
+### Corundum 中重定义 Rust 中的类型，智能指针相关以及互斥锁。
 
 ![https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum001.png](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum001.png)
 
