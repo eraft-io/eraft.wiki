@@ -8,3 +8,22 @@
 
 论文地址 [https://doi.org/10.1145/3445814.3446710](https://doi.org/10.1145/3445814.3446710)
 
+### Corundum 中重定义 Rust 中的累心，智能指针相关以及互斥锁。
+
+![https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum001.png](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum001.png)
+
+### 实现的一些基准测试的结构，用来做对比实验
+
+![https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum002.png](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum002.png)
+
+### Corundum 基本操作的耗时统计数据
+![https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum003.png](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum003.png)
+
+### 对比其他持久化内存库(性能对比)
+![https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum004.png](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum004.png)
+
+### Corundum 随着压测线程数变多的性能扩展性数据
+![https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum005.png](https://github.com/eraft-io/eraft-io.github.io/raw/master/figures/Corundum005.png)
+
+
+
