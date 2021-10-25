@@ -1,7 +1,6 @@
 ### 跑一个图数据库感性认识一下
 
-nebula 
-软件依赖
+nebula 软件依赖 (都在 GitHub 上有开源)
 
 - nebula-docker-compose 33be856343dd9eaa7b281f2e6136c81a97a34719
 - nebula-http-gateway 66458893805a03dab57dd838e1a71a94ffa80311
