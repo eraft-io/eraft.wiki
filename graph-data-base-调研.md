@@ -30,3 +30,11 @@ docker-compose.yaml 改一下
 
 [https://github.com/vesoft-inc/nebula-studio/tree/v2](https://github.com/vesoft-inc/nebula-studio/tree/v2)
 
+登录
+
+172.23.161.106 (本机host ip):9669
+
+root
+
+nebula
+
