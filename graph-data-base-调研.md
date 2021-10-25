@@ -9,7 +9,7 @@ nebula 软件依赖 (都在 GitHub 上有开源)
 
 运行的一些指南
 
-**nebula-docker-compose **
+**nebula-docker-compose**
 
 docker-compose.yaml 改一下
 ```
