@@ -16,7 +16,7 @@
 
 **E-STORE**
 
--RawGet
+- RawGet
 ```
 rpc RawGet(kvrpcpb.RawGetRequest) returns (kvrpcpb.RawGetResponse) {}
 
@@ -35,7 +35,7 @@ message RawGetResponse {
 }
 ```
 
--RawPut
+- RawPut
 ```
 rpc RawPut(kvrpcpb.RawPutRequest) returns (kvrpcpb.RawPutResponse) {}
 
@@ -54,7 +54,7 @@ message RawPutResponse {
 }
 ```
 
--RawDelete
+- RawDelete
 ```
 rpc RawDelete(kvrpcpb.RawDeleteRequest) returns (kvrpcpb.RawDeleteResponse) {}
 
@@ -68,12 +68,27 @@ message RawDeleteResponse {
     errorpb.Error region_error = 1;
     string error = 2;
 }
-
 ```
 
--RawScan
+- RawScan
 ```
+rpc RawScan(kvrpcpb.RawScanRequest) returns (kvrpcpb.RawScanResponse) {}
 
+message RawScanRequest {
+    Context context = 1;
+    bytes start_key = 2;
+    // The maximum number of values read.
+    uint32 limit = 3;
+    string cf = 4;
+
+}
+
+message RawScanResponse {
+    errorpb.Error region_error = 1;
+    // An error which affects the whole scan. Per-key errors are included in kvs.
+    string error = 2;
+    repeated KvPair kvs = 3;
+}
 ```
 
 
