@@ -91,6 +91,38 @@ message RawScanResponse {
 }
 ```
 
+- TransferLeader
+```
+rpc TransferLeader(raft_cmdpb.TransferLeaderRequest) returns (raft_cmdpb.TransferLeaderResponse) {}
+
+message Peer {      
+    uint64 id = 1;
+    uint64 store_id = 2;
+    string addr = 3;
+}
+
+message TransferLeaderRequest {
+    metapb.Peer peer = 1;
+}
+
+message TransferLeaderResponse {}
+
+```
+
+- PeerConfChange
+```
+rpc PeerConfChange(raft_cmdpb.ChangePeerRequest) returns (raft_cmdpb.ChangePeerResponse) {}
+
+message ChangePeerRequest {
+    // This can be only called in internal Raftstore now.
+    eraftpb.ConfChangeType change_type = 1;
+    metapb.Peer peer = 2;
+}
+
+message ChangePeerResponse {
+    metapb.Region region = 1;
+}
+```
 
 **E-META**
 
