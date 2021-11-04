@@ -154,6 +154,12 @@ message Error {
     string message = 2;
 }
 
+//////////////////////////////////////////////////////////////////////////////////////////
+
+
+//
+// 获取 META 集群所有节点地址，标出 leader 地址。
+//
 rpc GetMembers(GetMembersRequest) returns (GetMembersResponse) {}
 
 message GetMembersRequest {
@@ -169,29 +175,118 @@ message Member {
     repeated string peer_urls = 3;
 }
 
-
 message GetMembersResponse {
     ResponseHeader header = 1;
 
     repeated Member members = 2;
     Member leader = 3;
-    Member etcd_leader = 4;
 }
 
+//////////////////////////////////////////////////////////////////////////////////////////
 
+message Store {
+    uint64 id = 1;
+    // Address to handle client requests (kv, cop, etc.)
+    string address = 2;
+    StoreState state = 3;
+}
+
+message GetAllStoresRequest {
+    RequestHeader header = 1;
+    // Do NOT return tombstone stores if set to true.
+    bool exclude_tombstone_stores = 2;
+}
+
+message GetAllStoresResponse {
+    ResponseHeader header = 1;
+
+    repeated metapb.Store stores = 2;
+}
+
+// 
+// 获取集群中所有 store 节点。
+//
 rpc GetAllStores(GetAllStoresRequest) returns (GetAllStoresResponse) {}
 
+//////////////////////////////////////////////////////////////////////////////////////////
+
+message GetStoreRequest {
+    RequestHeader header = 1;
+
+    uint64 store_id = 2;
+}
+
+message GetStoreResponse {
+    ResponseHeader header = 1;
+
+    metapb.Store store = 2;
+    StoreStats stats = 3;
+}
+
+//
+// 获取 Store 的详细信息，包括状态和机器状态信息，传入 store_id 返回 store 信息。
+//
 rpc GetStore(GetStoreRequest) returns (GetStoreResponse) {}
 
+//////////////////////////////////////////////////////////////////////////////////////////
+
+message PutStoreRequest {
+    RequestHeader header = 1;
+
+    metapb.Store store = 2;
+}
+
+message PutStoreResponse {
+    ResponseHeader header = 1;
+}
+
+//
+// store 节点启动注册自己信息接口
+//
 rpc PutStore(PutStoreRequest) returns (PutStoreResponse) {}
 
-rpc GetRegionByID(GetRegionByIDRequest) returns (GetRegionResponse) {}
+//////////////////////////////////////////////////////////////////////////////////////////
 
+message Peer {      
+    uint64 id = 1;
+    uint64 store_id = 2;
+}
 
+message GetRegionRequest {
+    RequestHeader header = 1;
+    bytes region_key = 2;
+}
+
+message GetRegionResponse {
+    ResponseHeader header = 1;
+    metapb.Region region = 2;
+    metapb.Peer leader = 3;
+    repeated metapb.Peer slaves = 4;
+}
+
+rpc GetRegion(GetRegionRequest) returns (GetRegionResponse) {}
+
+//////////////////////////////////////////////////////////////////////////////////////////
+
+message AskSplitRequest {
+    RequestHeader header = 1;
+    metapb.Region region = 2;
+}
+
+message AskSplitResponse {
+    ResponseHeader header = 1;
+    // We split the region into two, first uses the origin
+    // parent region id, and the second uses the new_region_id.
+    // We must guarantee that the new_region_id is global unique.
+    uint64 new_region_id = 2;
+    // The peer ids for the new split region.
+    repeated uint64 new_peer_ids = 3;
+}
+
+// 触发分裂
 rpc AskSplit(AskSplitRequest) returns (AskSplitResponse) {}
 
 ```
-
 
 ### E-DB 支持命令列表
 
