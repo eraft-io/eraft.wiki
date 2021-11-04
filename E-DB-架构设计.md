@@ -125,7 +125,60 @@ message ChangePeerResponse {
 ```
 
 **E-META**
+
 ```
+
+message RequestHeader {
+    // cluster_id is the ID of the cluster which be sent to.
+    uint64 cluster_id = 1;
+}
+
+message ResponseHeader {
+    // cluster_id is the ID of the cluster which sent the response.
+    uint64 cluster_id = 1;
+    Error error = 2;
+}
+
+enum ErrorType {
+    OK = 0;
+    UNKNOWN = 1;
+    NOT_BOOTSTRAPPED = 2;
+    STORE_TOMBSTONE = 3;
+    ALREADY_BOOTSTRAPPED = 4;
+    INCOMPATIBLE_VERSION = 5;
+    REGION_NOT_FOUND = 6;
+}
+
+message Error {
+    ErrorType type = 1;
+    string message = 2;
+}
+
+rpc GetMembers(GetMembersRequest) returns (GetMembersResponse) {}
+
+message GetMembersRequest {
+    RequestHeader header = 1;
+}
+
+// E-META 集群的成员列表
+message Member {
+    // name is the name of the Scheduler member.
+    string name = 1;
+    // member_id is the unique id of the Scheduler member.
+    uint64 member_id = 2;
+    repeated string peer_urls = 3;
+}
+
+
+message GetMembersResponse {
+    ResponseHeader header = 1;
+
+    repeated Member members = 2;
+    Member leader = 3;
+    Member etcd_leader = 4;
+}
+
+
 rpc GetAllStores(GetAllStoresRequest) returns (GetAllStoresResponse) {}
 
 rpc GetStore(GetStoreRequest) returns (GetStoreResponse) {}
@@ -134,7 +187,6 @@ rpc PutStore(PutStoreRequest) returns (PutStoreResponse) {}
 
 rpc GetRegionByID(GetRegionByIDRequest) returns (GetRegionResponse) {}
 
-rpc GetMembers(GetMembersRequest) returns (GetMembersResponse) {}
 
 rpc AskSplit(AskSplitRequest) returns (AskSplitResponse) {}
 
@@ -143,6 +195,15 @@ rpc AskSplit(AskSplitRequest) returns (AskSplitResponse) {}
 
 ### E-DB 支持命令列表
 
+- get
+- set
+- scan
+- hmset
+- hmget
+- hgetall
+- hscan
 
-### 读写流程设计
+### 重要流程设计
+
+
 
