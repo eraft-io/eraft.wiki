@@ -250,6 +250,7 @@ rpc PutStore(PutStoreRequest) returns (PutStoreResponse) {}
 message Peer {      
     uint64 id = 1;
     uint64 store_id = 2;
+    string addr = 3;
 }
 
 message GetRegionRequest {
@@ -264,6 +265,9 @@ message GetRegionResponse {
     repeated metapb.Peer slaves = 4;
 }
 
+//
+// 根据写入的 key 获取 region 成员信息，写 kv 的时候通过这个确认要写入的节点。
+//
 rpc GetRegion(GetRegionRequest) returns (GetRegionResponse) {}
 
 //////////////////////////////////////////////////////////////////////////////////////////
