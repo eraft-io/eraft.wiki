@@ -125,6 +125,21 @@ message ChangePeerResponse {
 ```
 
 **E-META**
+```
+rpc GetAllStores(GetAllStoresRequest) returns (GetAllStoresResponse) {}
+
+rpc GetStore(GetStoreRequest) returns (GetStoreResponse) {}
+
+rpc PutStore(PutStoreRequest) returns (PutStoreResponse) {}
+
+rpc GetRegionByID(GetRegionByIDRequest) returns (GetRegionResponse) {}
+
+rpc GetMembers(GetMembersRequest) returns (GetMembersResponse) {}
+
+rpc AskSplit(AskSplitRequest) returns (AskSplitResponse) {}
+
+```
+
 
 ### E-DB 支持命令列表
 
