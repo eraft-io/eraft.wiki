@@ -304,5 +304,15 @@ rpc AskSplit(AskSplitRequest) returns (AskSplitResponse) {}
 
 ### 重要流程设计
 
+#### 启动流程
+
+#### 切主流程
+
+#### 分裂扩容流程
+
+
+
+
+
 
 
