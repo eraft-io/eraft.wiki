@@ -297,10 +297,7 @@ rpc AskSplit(AskSplitRequest) returns (AskSplitResponse) {}
 - get
 - set
 - scan
-- hmset
-- hmget
-- hgetall
-- hscan
+
 
 ### 重要流程设计
 
