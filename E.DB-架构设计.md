@@ -174,9 +174,67 @@ rpc GetRegion(GetRegionRequest) returns (GetRegionResponse) {}
 - 每个region的leader上报region信息给E-META
 
 ```
+rpc RegionHeartbeat(RegionHeartbeatRequest) returns (RegionHeartbeatResponse) {}
 
+message RegionHeartbeatRequest {
+    RequestHeader header = 1;
+    metapb.Region region = 2; // 要上报的region信息
+    // Leader Peer sending the heartbeat.
+    metapb.Peer leader = 3;   // region的leader信息
+    // Pending peers are the peers that the leader can't consider as
+    // working followers.
+    repeated metapb.Peer pending_peers = 5;
+    // Approximate region size.
+    uint64 approximate_size = 10;
+}
+
+message RegionHeartbeatResponse {  //只需要ok就可以
+    ResponseHeader header = 1;
+
+    // Notice, Scheduleeer only allows handling reported epoch >= current scheduler's.
+    // Leader peer reports region status with RegionHeartbeatRequest
+    // to scheduler regularly, scheduler will determine whether this region
+    // should do ChangePeer or not.
+    // E,g, max peer number is 3, region A, first only peer 1 in A.
+    // 1. Scheduler region state -> Peers (1), ConfVer (1).
+    // 2. Leader peer 1 reports region state to scheduler, scheduler finds the
+    // peer number is < 3, so first changes its current region
+    // state -> Peers (1, 2), ConfVer (1), and returns ChangePeer Adding 2.
+    // 3. Leader does ChangePeer, then reports Peers (1, 2), ConfVer (2),
+    // scheduler updates its state -> Peers (1, 2), ConfVer (2).
+    // 4. Leader may report old Peers (1), ConfVer (1) to scheduler before ConfChange
+    // finished, scheduler stills responses ChangePeer Adding 2, of course, we must
+    // guarantee the second ChangePeer can't be applied in TiKV.
+    ChangePeer change_peer = 2;
+    // Scheduler can return transfer_leader to let TiKV does leader transfer itself.
+    TransferLeader transfer_leader = 3;
+    // ID of the region
+    uint64 region_id = 4;
+    metapb.RegionEpoch region_epoch = 5;
+    // Leader of the region at the moment of the corresponding request was made.
+    metapb.Peer target_peer = 6;
+}
 ```
+ - 用户请求分裂region
+```
+message AskSplitRequest {
+    RequestHeader header = 1;
+    metapb.Region region = 2;
+}
 
+message AskSplitResponse {
+    ResponseHeader header = 1;
+    // We split the region into two, first uses the origin
+    // parent region id, and the second uses the new_region_id.
+    // We must guarantee that the new_region_id is global unique.
+    uint64 new_region_id = 2;
+    // The peer ids for the new split region.
+    repeated uint64 new_peer_ids = 3;
+}
+
+// 触发分裂
+rpc AskSplit(AskSplitRequest) returns (AskSplitResponse) {}
+```
 
 //////////////////////////////////////////////////////////////////////////////////////////
 
@@ -252,23 +310,6 @@ message Peer {
 
 //////////////////////////////////////////////////////////////////////////////////////////
 
-message AskSplitRequest {
-    RequestHeader header = 1;
-    metapb.Region region = 2;
-}
-
-message AskSplitResponse {
-    ResponseHeader header = 1;
-    // We split the region into two, first uses the origin
-    // parent region id, and the second uses the new_region_id.
-    // We must guarantee that the new_region_id is global unique.
-    uint64 new_region_id = 2;
-    // The peer ids for the new split region.
-    repeated uint64 new_peer_ids = 3;
-}
-
-// 触发分裂
-rpc AskSplit(AskSplitRequest) returns (AskSplitResponse) {}
 
 ```
 
