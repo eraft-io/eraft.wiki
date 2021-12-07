@@ -6,7 +6,7 @@
 #### E-META
 主要存储一些集群 meta 数据，这个模块本身是一个只有一个 region 的 e-store，里面存储了当前集群的 region 信息，每个 store 节点的信息。每次 E-DB 接收到数据写入请求后会先访问 E-META 去找到数据所在的 store 节点，以及 peer 地址，然后再连接这个地址写数据进去。
 
-#### E-STORE
+#### E-KV
 这个是具体存储数据的节点，最小部署 3 节点，它们可以组成一个或者多个 Raft Group 对 E-DB 提供高可用的存储服务，同时 E-STORE 会定期的上报 E-META 节点信息，看是否需要扩容分裂，E-STORE 具有自动分裂的能力。
 
 ### RPC 设计
@@ -123,37 +123,9 @@ message ChangePeerResponse {
 
 **E-META**
 
+- 获取 meta_server 所有节点
+
 ```
-
-message RequestHeader {
-    // cluster_id is the ID of the cluster which be sent to.
-    uint64 cluster_id = 1;
-}
-
-message ResponseHeader {
-    // cluster_id is the ID of the cluster which sent the response.
-    uint64 cluster_id = 1;
-    Error error = 2;
-}
-
-enum ErrorType {
-    OK = 0;
-    UNKNOWN = 1;
-    NOT_BOOTSTRAPPED = 2;
-    STORE_TOMBSTONE = 3;
-    ALREADY_BOOTSTRAPPED = 4;
-    INCOMPATIBLE_VERSION = 5;
-    REGION_NOT_FOUND = 6;
-}
-
-message Error {
-    ErrorType type = 1;
-    string message = 2;
-}
-
-//////////////////////////////////////////////////////////////////////////////////////////
-
-
 //
 // 获取 META 集群所有节点地址，标出 leader 地址。
 //
@@ -178,6 +150,29 @@ message GetMembersResponse {
     repeated Member members = 2;
     Member leader = 3;
 }
+
+```
+
+```
+message GetRegionRequest {
+    RequestHeader header = 1;
+    bytes region_key = 2;
+}
+
+message GetRegionResponse {
+    ResponseHeader header = 1;
+    metapb.Region region = 2;
+    metapb.Peer leader = 3;
+    repeated metapb.Peer slaves = 4;
+}
+
+//
+// 根据写入的 key 获取 region 成员信息，写 kv 的时候通过这个确认要写入的节点。
+//
+rpc GetRegion(GetRegionRequest) returns (GetRegionResponse) {}
+```
+
+
 
 //////////////////////////////////////////////////////////////////////////////////////////
 
@@ -250,22 +245,6 @@ message Peer {
     string addr = 3;
 }
 
-message GetRegionRequest {
-    RequestHeader header = 1;
-    bytes region_key = 2;
-}
-
-message GetRegionResponse {
-    ResponseHeader header = 1;
-    metapb.Region region = 2;
-    metapb.Peer leader = 3;
-    repeated metapb.Peer slaves = 4;
-}
-
-//
-// 根据写入的 key 获取 region 成员信息，写 kv 的时候通过这个确认要写入的节点。
-//
-rpc GetRegion(GetRegionRequest) returns (GetRegionResponse) {}
 
 //////////////////////////////////////////////////////////////////////////////////////////
 
