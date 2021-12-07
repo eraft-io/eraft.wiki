@@ -127,7 +127,7 @@ message ChangePeerResponse {
 
 ```
 //
-// 获取 META 集群所有节点地址，标出 leader 地址。
+// E-KV 获取 META 集群所有节点地址，标出 leader 地址。
 //
 rpc GetMembers(GetMembersRequest) returns (GetMembersResponse) {}
 
@@ -152,7 +152,7 @@ message GetMembersResponse {
 }
 
 ```
-
+- 用户通过key请求E-meta查找key所在的region
 ```
 message GetRegionRequest {
     RequestHeader header = 1;
@@ -171,7 +171,11 @@ message GetRegionResponse {
 //
 rpc GetRegion(GetRegionRequest) returns (GetRegionResponse) {}
 ```
+- 每个region的leader上报region信息给E-META
 
+```
+
+```
 
 
 //////////////////////////////////////////////////////////////////////////////////////////
