@@ -8,7 +8,7 @@ Raft is a protocol with which a cluster of nodes can maintain a replicated state
 
 ## multi-raft base kv system architecture
 
-![eraft kv](https://github.com/eraft-io/eraft-io.github.io/raw/master/ekv_1.png)
+![eraft kv](https://github.com/eraft-io/eraft/raw/master/document/img/pmemredis.png)
 
 ## Links
 
