@@ -13,25 +13,25 @@
 
 # 总体设计文档列表
 
-* Raft 库日志存储结构设计
-* Raft 库选举设计
-* Raft 库日志复制设计
-* ERaftKV 分片节点动态变更设计
-* ERaftKV 日志快照设计
-* ERaftKV 集群多分片设计
-* ERaftKV 对外接口以及客户端设计
+* Raft 库日志存储结构
+* Raft 库选举流程
+* Raft 库日志复制流程
+* ERaftKV 分片节点动态变更
+* ERaftKV 日志快照
+* ERaftKV 集群多分片
+* ERaftKV 对外接口以及客户端
 
 # 细节设计文档列表
 
-* ERaftKV RPC 设计
-* ERaftKV Raft 库数据结构以及操作接口设计
-* ERaftKV 存储层核心数据结构以及操作接口设计
-* ERaftKV 网络层核心数据接口以及操作接口设计
+* ERaftKV RPC 
+* ERaftKV Raft 库数据结构以及操作接口
+* ERaftKV 存储层核心数据结构以及操作接口
+* ERaftKV 网络层核心数据接口以及操作接口
 
 # 工程质量设计文档
 
 * 单测规范设计
-* ci 流程设计
+* ci 流程
 * pr 规范文档
 * cr 规范文档
-* 代码风格设计文档
+* 代码风格规范文档
